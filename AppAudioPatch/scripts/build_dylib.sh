@@ -25,6 +25,13 @@ clang \
   -O2 \
   -Wall \
   -install_name "@rpath/AppAudioPatch.dylib" \
+  "${ROOT_DIR}/Sources/Vendor/fishhook.c" \
+  "${ROOT_DIR}/Sources/PatchPreferences.m" \
+  "${ROOT_DIR}/Sources/AudioSessionPatch.m" \
+  "${ROOT_DIR}/Sources/AudioVolumePatch.m" \
+  "${ROOT_DIR}/Sources/FloatingMixerUI.m" \
+  "${ROOT_DIR}/Sources/PatchEntry.m" \
+  -framework CoreFoundation \
   -framework Foundation \
   -framework UIKit \
   -framework CoreGraphics \
@@ -32,12 +39,6 @@ clang \
   -framework AudioToolbox \
   -framework CoreAudio \
   -framework QuartzCore \
-  "${ROOT_DIR}/Sources/Vendor/fishhook.c" \
-  "${ROOT_DIR}/Sources/PatchPreferences.m" \
-  "${ROOT_DIR}/Sources/AudioSessionPatch.m" \
-  "${ROOT_DIR}/Sources/AudioVolumePatch.m" \
-  "${ROOT_DIR}/Sources/FloatingMixerUI.m" \
-  "${ROOT_DIR}/Sources/PatchEntry.m" \
   -o "${OUTPUT_DYLIB}"
 
 codesign --force --sign - "${OUTPUT_DYLIB}"
