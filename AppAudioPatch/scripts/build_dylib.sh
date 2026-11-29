@@ -27,6 +27,7 @@ clang \
   -install_name "@rpath/AppAudioPatch.dylib" \
   -framework Foundation \
   -framework UIKit \
+  -framework CoreGraphics \
   -framework AVFoundation \
   -framework AudioToolbox \
   -framework CoreAudio \
